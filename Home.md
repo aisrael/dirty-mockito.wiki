@@ -1,7 +1,6 @@
-One Minute Summary a.k.a. the "elevator pitch"
-===
+## One Minute Summary a.k.a. the "elevator pitch"
 
-# Instantiation, mocking and injection for the lazy =
+### Instantiation, mocking and injection for the lazy
 
 `dirty-mockito` is a set of unofficial extensions that blend together the [http://www.junit.org/ JUnit] testing framework, the [http://mockito.org/ Mockito] mocking framework with a dash of [http://www.springframework.org Spring] and then some.
 
