@@ -3,7 +3,7 @@ Write JPA unit tests easily using mocks.
 `dirty-mockito` supports JPA `EntityManager` mocking and injection.
 
 Suppose you start with the following unit test:
-````
+```java
 public class WidgetDaoTest extends ActiveTest<WidgetDao> {
 
   @Mock
@@ -27,12 +27,12 @@ public class WidgetDaoTest extends ActiveTest<WidgetDao> {
   }
 
 }
-````
+```
 
 `WidgetDao` can be written four ways:
 
 ### Using constructor injection
-````
+```java
 public class WidgetDao {
 
   private final EntityManager em;
@@ -50,10 +50,10 @@ public class WidgetDao {
     }
     return results.get(0);
   }
-````
+```
 
 ### Using `@Autowired` setter (or field) injection
-````
+```java
 public class WidgetDao {
 
   private EntityManager em;
@@ -64,26 +64,26 @@ public class WidgetDao {
   }
 
   ...
-````
+```
 
 ### Using JPA `@PersistenceContext`
-````
+```java
 public class WidgetDao {
 
   @PersistenceContext
   private EntityManager em;
 
   ...
-````
+```
 
 ### Using Spring `JpaDaoSupport`-derived classes
-````
+```java
 public class WidgetDao extends JpaDaoSupport {
 
   public Widget findByName(String name) {
     Map params = Collections.singletonMap("name", name);
     List results = getJpaTemplate().findByNamedQueryAndNamedParams("WidgetDao.findById", params);
     ...
-````
+```
 
 In any of the above cases, `dirty-mockito` will inject the mock `EntityManager` properly to the JPA DAO.
