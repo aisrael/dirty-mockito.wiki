@@ -4,7 +4,7 @@ Simple mocking using MagicMocker
 
 If you just want a little convenience with mocking objects using Mockito, then just use the `MagicMocker` rule.
 
-````
+```java
 public class UsesMockResourceTest {
 
   @Rule
@@ -28,6 +28,6 @@ public class UsesMockResourceTest {
 
     verify(mockResource).use();
   }
-````
+```
 
 *NOTE:* JUnit 4.7 executes `@Before` methods _before_ `@Rule`s. Hence, any `@Mock`s initialized by `MagicMocker` will be unavailable in a test's `@Before` methods. The above code sample will only work properly on JUnit 4.8 or higher.
