@@ -5,15 +5,15 @@
 `dirty-mockito` is a set of unofficial extensions that blend together the [http://www.junit.org/ JUnit] testing framework, the [http://mockito.org/ Mockito] mocking framework with a dash of [http://www.springframework.org Spring] and then some.
 
 Suppose we have an interface:
-````
+```java
 public interface Foo {
 
   void bar();
 
 }
-````
+```
 And a class that uses that interface:
-````
+```java
 public class UsesFoo {
 
   @Autowired
@@ -27,9 +27,9 @@ public class UsesFoo {
     foo.bar();
   }
 }
-````
+```
 Then `dirty-mockito` lets us write tests by simply going:
-````
+```java
 public class UsesFooTest extends ActiveTest<UsesFoo> {
 
   private UsesFoo usesFoo;
@@ -46,4 +46,4 @@ public class UsesFooTest extends ActiveTest<UsesFoo> {
     verify(mockFoo).bar();
   }
 }
-````
+```
